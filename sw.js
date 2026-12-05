@@ -2,7 +2,7 @@ const receivePage = new URL("./?receive", self.registration.scope).href;
 
 self.addEventListener("push", (event) => {
   let title = "Files from Mac";
-  let body = "Open Portal Edge to check for files.";
+  let body = "Open Portal to check for files.";
   try {
     const message = event.data?.json();
     if (typeof message?.notification?.title === "string") title = message.notification.title;

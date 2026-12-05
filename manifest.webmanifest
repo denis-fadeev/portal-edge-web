@@ -1,6 +1,6 @@
 {
-  "name": "Portal Edge",
-  "short_name": "Portal Edge",
+  "name": "Portal",
+  "short_name": "Portal",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
