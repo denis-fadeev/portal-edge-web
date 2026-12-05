@@ -25,11 +25,6 @@ body { margin: 0; }
   text-align: center;
 }
 
-#setup {
-  align-items: flex-start;
-  text-align: start;
-}
-
 .app-icon {
   display: block;
   border-radius: 14px;
@@ -51,6 +46,7 @@ p { margin: 0 0 1.25rem; color: #aeaeb2; }
   border-radius: 1rem;
   background: #1c1c1e;
   color: #aeaeb2;
+  text-align: start;
 }
 
 #install li { padding-inline-start: .35rem; }
