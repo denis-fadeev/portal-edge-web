@@ -4,10 +4,20 @@ const receiverURL = "portal-edge://receive";
 
 if (receiving) {
   content("receive").hidden = false;
-  content("open-receiver").addEventListener("click", openReceiver);
+  const button = content("open-receiver");
+  button.addEventListener("click", openReceiver);
   if (navigator.standalone === true) {
-    if (document.visibilityState === "visible") openReceiver();
-    else document.addEventListener("visibilitychange", openReceiver, { once: true });
+    const attemptRedirect = () => {
+      try {
+        openReceiver();
+      } finally {
+        setTimeout(() => { button.hidden = false; }, 1_000);
+      }
+    };
+    if (document.visibilityState === "visible") attemptRedirect();
+    else document.addEventListener("visibilitychange", attemptRedirect, { once: true });
+  } else {
+    button.hidden = false;
   }
 } else {
   content("setup").hidden = false;

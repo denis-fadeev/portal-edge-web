@@ -66,15 +66,22 @@ input, textarea {
 .receive-page { background: #000; }
 
 #receive {
+  box-sizing: border-box;
   display: grid;
-  place-items: center;
+  place-items: end center;
   min-height: 100vh;
   min-height: 100dvh;
+  padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
 }
 
 #open-receiver {
-  appearance: auto;
+  appearance: none;
+  background: #000;
+  border: 1px solid #303030;
+  border-radius: .75rem;
+  color: #fff;
   font: inherit;
   min-height: 44px;
-  padding-inline: 1rem;
+  padding: .5rem 1.125rem;
+  cursor: pointer;
 }
