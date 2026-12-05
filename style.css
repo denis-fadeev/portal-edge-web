@@ -9,11 +9,17 @@
 
 body { margin: 0; }
 
-#setup {
+.screen {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   max-width: 30rem;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: auto;
-  padding: max(3.5rem, env(safe-area-inset-top)) 1.5rem 2rem;
+  padding: max(3.5rem, env(safe-area-inset-top)) 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+  text-align: center;
 }
 
 .app-icon {
@@ -31,62 +37,40 @@ h1 {
 
 p { margin: 0 0 1.25rem; color: #aeaeb2; }
 
-.requesting-permission :is(.setup-description, #allow) { visibility: hidden; }
-
-.requesting-permission .app-icon { display: none; }
-
 #install {
-  box-sizing: border-box;
-  margin: 0;
-  padding: .8rem 1.1rem .8rem 2.2rem;
+  padding: .8rem 1.1rem;
   border-radius: 1rem;
   background: #1c1c1e;
 }
 
-#install li + li { margin-top: .45rem; }
+#install p { margin: 0; }
+#install p + p { margin-top: .45rem; }
+
+.actions {
+  width: min(100%, 22rem);
+  margin-top: auto;
+}
 
 button {
   appearance: none;
   box-sizing: border-box;
+  display: block;
+  width: 100%;
   min-height: 44px;
+  padding: .6rem 1rem;
   border: 0;
-  border-radius: .75rem;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(#00d1ff, #00b0ff);
+  text-shadow: 0 1px 2px rgb(0 57 86 / .8);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
-#setup button {
-  display: block;
-  width: 100%;
-  padding: .6rem 1rem;
-  background: #0068d9;
-  color: #fff;
-  font-weight: 600;
-}
+button:disabled { opacity: .55; cursor: default; }
 
-#setup button:disabled { opacity: .55; cursor: default; }
-
-#setup button.secondary {
-  margin-top: .35rem;
-  color: #0a84ff;
-  background: transparent;
-  font-weight: 400;
-}
+#connect:not([hidden]) + #disconnect { margin-top: .5rem; }
 
 #status { margin-top: 1rem; }
-
-#receive {
-  box-sizing: border-box;
-  display: grid;
-  place-items: end center;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
-}
-
-#open-receiver {
-  background: #000;
-  border: 1px solid #303030;
-  color: #fff;
-  padding: .5rem 1.125rem;
-}
+#status:empty { display: none; }

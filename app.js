@@ -59,7 +59,6 @@ async function initialize() {
   }
 
   const allow = content("allow");
-  const setupPage = content("setup");
   const connect = content("connect");
   const disconnect = content("disconnect");
   const keyStorage = "portal-web-push-signing-key";
@@ -69,9 +68,14 @@ async function initialize() {
   const manager = worker.pushManager;
   let subscription = await manager.getSubscription();
   let key;
+  let requestingPermission = false;
 
   async function updateSetup() {
-    content("setup-title").textContent = subscription === null ? "Allow Notifications" : "Notifications";
+    const enabled = subscription !== null && Notification.permission !== "denied";
+    content("setup-title").textContent = enabled ? "Notifications On" : "Notifications";
+    content("setup-description").textContent = enabled
+      ? "You’ll get a notification when you send files from your Mac."
+      : "Get notified when you send files from your Mac.";
     allow.hidden = subscription !== null;
     content("subscription").hidden = subscription === null;
     if (subscription === null) {
@@ -102,20 +106,19 @@ async function initialize() {
   }
 
   allow.addEventListener("click", async () => {
-    allow.disabled = true;
-    setupPage.classList.add("requesting-permission");
-    status("");
+    if (requestingPermission) return;
+    requestingPermission = true;
     try {
       localStorage.setItem(keyStorage, JSON.stringify({ publicKey: key.publicKey, privateKey: key.privateKey }));
       // iOS needs this call inside the tap that grants notification permission.
       subscription = await manager.subscribe({ userVisibleOnly: true, applicationServerKey: key.point });
+      status("");
     } catch (error) {
       status(error.name === "NotAllowedError"
         ? "Allow notifications for this Home Screen app in iPhone Settings."
         : "Couldn’t enable notifications. Try again.");
     } finally {
-      setupPage.classList.remove("requesting-permission");
-      allow.disabled = false;
+      requestingPermission = false;
     }
     if (subscription !== null) {
       await updateSetup();
