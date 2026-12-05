@@ -1,8 +1,8 @@
 const receivePage = new URL("./?receive", self.registration.scope).href;
 
 self.addEventListener("push", (event) => {
-  let title = "Files from Mac";
-  let body = "Open Portal to check for files.";
+  let title = "Incoming files";
+  let body = "Tap here to receive";
   try {
     const message = event.data?.json();
     if (typeof message?.notification?.title === "string") title = message.notification.title;
