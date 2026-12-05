@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="./portal-icon.png">
   <link rel="icon" type="image/png" href="./portal-icon.png">
   <link rel="stylesheet" href="./style.css?v=5">
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </head>
 <body>
   <main id="receive" hidden>
@@ -25,12 +25,12 @@
     <h1>Notifications</h1>
     <p>Get an alert when files are waiting on your Mac.</p>
     <ol id="install" hidden>
-      <li>In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
-      <li>Open the new <strong>Portal</strong> icon to allow notifications.</li>
+      <li>Open the <strong>Portal</strong> web icon on your Home Screen.</li>
+      <li>If you haven’t added it yet, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
     </ol>
     <button id="allow" type="button" hidden>Allow Notifications</button>
     <div id="subscription" hidden>
-      <button id="connect" type="button">Connect to Mac</button>
+      <button id="connect" type="button" hidden>Open Portal</button>
       <button id="disconnect" class="secondary" type="button">Turn Off Notifications</button>
     </div>
     <p id="status" role="status"></p>

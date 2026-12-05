@@ -93,6 +93,12 @@ async function initialize() {
     }
   }
 
+  function connectAutomatically() {
+    connect.hidden = true;
+    connectToMac();
+    setTimeout(() => { connect.hidden = false; }, 1_000);
+  }
+
   allow.addEventListener("click", async () => {
     allow.disabled = true;
     status("");
@@ -101,7 +107,7 @@ async function initialize() {
       // iOS needs this call inside the tap that grants notification permission.
       subscription = await manager.subscribe({ userVisibleOnly: true, applicationServerKey: key.point });
       await updateSetup();
-      connectToMac();
+      connectAutomatically();
     } catch (error) {
       status(error.name === "NotAllowedError"
         ? "Allow notifications for this Home Screen app in iPhone Settings."
@@ -131,4 +137,11 @@ async function initialize() {
   });
 
   await updateSetup();
+  if (subscription !== null) {
+    if (Notification.permission === "denied") {
+      status("Allow notifications for Portal in iPhone Settings.");
+    } else {
+      connectAutomatically();
+    }
+  }
 }
