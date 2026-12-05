@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
   font: 16px/1.5 system-ui, sans-serif;
-  background: #141218;
-  color: #faf7fd;
+  background: #000;
+  color: #fff;
 }
 
 [hidden] { display: none !important; }
@@ -16,54 +16,60 @@ body { margin: 0; }
   padding: max(3.5rem, env(safe-area-inset-top)) 1.5rem 2rem;
 }
 
+.app-icon {
+  display: block;
+  border-radius: 14px;
+}
+
 h1 {
-  margin: .45rem 0;
-  font-size: 2.1rem;
+  margin: .8rem 0 .25rem;
+  font-size: 2rem;
+  font-weight: 700;
   letter-spacing: -.035em;
+  line-height: 1.2;
 }
 
-p { margin: 0 0 1.35rem; }
+p { margin: 0 0 1.25rem; color: #aeaeb2; }
 
-label, small { display: block; }
-label { margin-bottom: .4rem; }
-small { color: #c6bacf; margin: .4rem 0 1rem; }
-input, textarea, #setup button {
+#install {
   box-sizing: border-box;
-  width: 100%;
-  font: inherit;
-  padding: .7rem .8rem;
-  border-radius: .65rem;
+  margin: 0;
+  padding: .8rem 1.1rem .8rem 2.2rem;
+  border-radius: 1rem;
+  background: #1c1c1e;
 }
 
-input, textarea {
-  color: inherit;
-  background: #201c26;
-  border: 1px solid #73647d;
+#install li + li { margin-top: .45rem; }
+
+button {
+  appearance: none;
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 0;
+  border-radius: .75rem;
+  font: inherit;
+  cursor: pointer;
 }
 
 #setup button {
   display: block;
-  border: 1px solid transparent;
-  background: #f2c3ff;
-  color: #291333;
-  font-weight: 650;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
+  width: 100%;
+  padding: .6rem 1rem;
+  background: #0068d9;
+  color: #fff;
+  font-weight: 600;
 }
 
 #setup button:disabled { opacity: .55; cursor: default; }
+
 #setup button.secondary {
-  display: block;
-  margin-top: .6rem;
-  color: #f2c3ff;
+  margin-top: .35rem;
+  color: #0a84ff;
   background: transparent;
-  text-align: center;
+  font-weight: 400;
 }
 
 #status { margin-top: 1rem; }
-
-.receive-page { background: #000; }
 
 #receive {
   box-sizing: border-box;
@@ -75,13 +81,8 @@ input, textarea {
 }
 
 #open-receiver {
-  appearance: none;
   background: #000;
   border: 1px solid #303030;
-  border-radius: .75rem;
   color: #fff;
-  font: inherit;
-  min-height: 44px;
   padding: .5rem 1.125rem;
-  cursor: pointer;
 }

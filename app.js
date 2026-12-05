@@ -32,11 +32,19 @@ function status(message) {
   content("status").textContent = message;
 }
 
-function decodeKey(key) {
-  if (!/^[\w-]{87}$/.test(key)) throw new Error("Paste the full setup key from your Mac.");
-  const bytes = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/") + "="), (ch) => ch.charCodeAt(0));
-  if (bytes[0] !== 4) throw new Error("This setup key is invalid.");
-  return bytes;
+function encode(bytes) {
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function newSigningKey() {
+  const pair = await crypto.subtle.generateKey(
+    { name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]
+  );
+  const [point, jwk] = await Promise.all([
+    crypto.subtle.exportKey("raw", pair.publicKey),
+    crypto.subtle.exportKey("jwk", pair.privateKey),
+  ]);
+  return { publicKey: encode(new Uint8Array(point)), privateKey: jwk.d, point };
 }
 
 async function initialize() {
@@ -46,75 +54,81 @@ async function initialize() {
     return;
   }
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-    status("Web notifications need a supported iPhone and an HTTPS connection.");
+    status("Web notifications are unavailable. Open this page from the Home Screen on your iPhone.");
     return;
   }
 
-  const form = content("subscribe");
-  const button = form.querySelector("button");
-  const keyField = content("key");
-  const page = new URL("./?receive", location.href);
+  const allow = content("allow");
+  const connect = content("connect");
+  const disconnect = content("disconnect");
+  const keyStorage = "portal-web-push-signing-key";
+  const page = new URL("./?receive", location.href).href;
   await navigator.serviceWorker.register("./sw.js");
   const worker = await navigator.serviceWorker.ready;
   const manager = worker.pushManager;
+  let subscription = await manager.getSubscription();
+  let key;
 
-  function showSubscription(subscription) {
-    const bytes = new Uint8Array(subscription.options.applicationServerKey);
-    const publicKey = btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    content("code").value = JSON.stringify({ page: page.href, publicKey, subscription: subscription.toJSON() });
-    content("subscription").hidden = false;
-    form.hidden = true;
+  async function updateSetup() {
+    allow.hidden = subscription !== null;
+    content("subscription").hidden = subscription === null;
+    if (subscription === null) {
+      allow.disabled = true;
+      key = await newSigningKey();
+      allow.disabled = false;
+    }
   }
 
-  const existing = await manager.getSubscription();
-  if (existing) showSubscription(existing);
-  else form.hidden = false;
-  button.disabled = false;
+  function connectToMac() {
+    try {
+      const publicKey = encode(new Uint8Array(subscription.options.applicationServerKey));
+      const savedKey = JSON.parse(localStorage.getItem(keyStorage) ?? "null");
+      const registration = { page, publicKey, subscription: subscription.toJSON() };
+      const setup = { registration, privateKey: savedKey?.publicKey === publicKey ? savedKey.privateKey : undefined };
+      // The fragment is passed to the native app without a request to the website host.
+      const payload = encode(new TextEncoder().encode(JSON.stringify(setup)));
+      location.assign(`portal-edge://notifications#${payload}`);
+    } catch {
+      status("Couldn’t open Portal. Make sure it’s installed and try again.");
+    }
+  }
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    button.disabled = true;
+  allow.addEventListener("click", async () => {
+    allow.disabled = true;
     status("");
     try {
-      const key = decodeKey(keyField.value.trim());
-      // Subscribe in the submit gesture so iOS can show the permission prompt.
-      const subscription = await manager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-      showSubscription(subscription);
+      localStorage.setItem(keyStorage, JSON.stringify({ publicKey: key.publicKey, privateKey: key.privateKey }));
+      // iOS needs this call inside the tap that grants notification permission.
+      subscription = await manager.subscribe({ userVisibleOnly: true, applicationServerKey: key.point });
+      await updateSetup();
+      connectToMac();
     } catch (error) {
       status(error.name === "NotAllowedError"
-        ? "Notifications are unavailable. Check this web app’s notification permission in Settings."
-        : error.message);
+        ? "Allow notifications for this Home Screen app in iPhone Settings."
+        : "Couldn’t enable notifications. Try again.");
     } finally {
-      button.disabled = false;
+      allow.disabled = false;
     }
   });
 
-  content("copy").addEventListener("click", async () => {
-    const code = content("code");
+  connect.addEventListener("click", connectToMac);
+
+  disconnect.addEventListener("click", async () => {
+    disconnect.disabled = true;
     try {
-      await navigator.clipboard.writeText(code.value);
-      status("Setup code copied.");
+      if (!await subscription.unsubscribe() && await manager.getSubscription()) {
+        throw new Error("Unsubscribe failed");
+      }
+      subscription = null;
+      localStorage.removeItem(keyStorage);
+      await updateSetup();
+      status("Notifications are off.");
     } catch {
-      code.focus();
-      code.select();
-      status("Copy the selected code.");
+      status("Couldn’t turn off notifications. Try again.");
+    } finally {
+      disconnect.disabled = false;
     }
   });
 
-  content("disconnect").addEventListener("click", async (event) => {
-    const button = event.currentTarget;
-    button.disabled = true;
-    try {
-      const subscription = await manager.getSubscription();
-      await subscription?.unsubscribe();
-      content("code").value = "";
-      content("subscription").hidden = true;
-      form.hidden = false;
-      status("Notifications disabled.");
-    } catch (error) {
-      status(error.message);
-    } finally {
-      button.disabled = false;
-    }
-  });
+  await updateSetup();
 }

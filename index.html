@@ -3,41 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141218">
+  <meta name="theme-color" content="#000000">
   <script>
     if (new URLSearchParams(location.search).has("receive")) {
       document.documentElement.classList.add("receive-page");
-      document.querySelector('meta[name="theme-color"]').content = "#000000";
     }
   </script>
   <title>Portal</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./portal-icon.png">
   <link rel="icon" type="image/png" href="./portal-icon.png">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./app.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./app.js?v=5"></script>
 </head>
 <body>
   <main id="receive" hidden>
     <button id="open-receiver" type="button" hidden>Open Portal</button>
   </main>
   <main id="setup" hidden>
-    <img src="./portal-icon.png" width="64" height="64" alt="">
-    <h1>Portal</h1>
+    <img class="app-icon" src="./portal-icon.png" width="64" height="64" alt="">
+    <h1>Notifications</h1>
     <p>Get an alert when files are waiting on your Mac.</p>
-    <p id="install" hidden>In Safari, tap Share, then Add to Home Screen. Open Portal from the new icon.</p>
-    <form id="subscribe" hidden>
-      <label for="key">Setup key from your Mac</label>
-      <input id="key" required spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="128">
-      <small>Portal menu › iPhone Web Notifications › Copy Setup Key</small>
-      <button type="submit" disabled>Enable notifications</button>
-    </form>
+    <ol id="install" hidden>
+      <li>In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
+      <li>Open the new <strong>Portal</strong> icon to allow notifications.</li>
+    </ol>
+    <button id="allow" type="button" hidden>Allow Notifications</button>
     <div id="subscription" hidden>
-      <label for="code">Setup code for your Mac</label>
-      <textarea id="code" readonly rows="3" spellcheck="false"></textarea>
-      <small>Paste this code in Portal › iPhone Web Notifications › Connect with Setup Code.</small>
-      <button id="copy" type="button">Copy setup code</button>
-      <button id="disconnect" class="secondary" type="button">Disable notifications</button>
+      <button id="connect" type="button">Connect to Mac</button>
+      <button id="disconnect" class="secondary" type="button">Turn Off Notifications</button>
     </div>
     <p id="status" role="status"></p>
   </main>
