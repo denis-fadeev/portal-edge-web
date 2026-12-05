@@ -9,7 +9,7 @@
 
 body { margin: 0; }
 
-main {
+#setup {
   box-sizing: border-box;
   max-width: 30rem;
   margin: auto;
@@ -27,7 +27,7 @@ p { margin: 0 0 1.35rem; }
 label, small { display: block; }
 label { margin-bottom: .4rem; }
 small { color: #c6bacf; margin: .4rem 0 1rem; }
-input, textarea, button, .button {
+input, textarea, #setup button {
   box-sizing: border-box;
   width: 100%;
   font: inherit;
@@ -41,7 +41,7 @@ input, textarea {
   border: 1px solid #73647d;
 }
 
-button, .button {
+#setup button {
   display: block;
   border: 1px solid transparent;
   background: #f2c3ff;
@@ -52,8 +52,8 @@ button, .button {
   cursor: pointer;
 }
 
-button:disabled { opacity: .55; cursor: default; }
-.secondary {
+#setup button:disabled { opacity: .55; cursor: default; }
+#setup button.secondary {
   display: block;
   margin-top: .6rem;
   color: #f2c3ff;
@@ -62,3 +62,19 @@ button:disabled { opacity: .55; cursor: default; }
 }
 
 #status { margin-top: 1rem; }
+
+.receive-page { background: #000; }
+
+#receive {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#open-receiver {
+  appearance: auto;
+  font: inherit;
+  min-height: 44px;
+  padding-inline: 1rem;
+}

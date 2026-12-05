@@ -4,41 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141218">
+  <script>
+    if (new URLSearchParams(location.search).has("receive")) {
+      document.documentElement.classList.add("receive-page");
+      document.querySelector('meta[name="theme-color"]').content = "#000000";
+    }
+  </script>
   <title>Portal Edge</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./portal-icon.png">
   <link rel="icon" type="image/png" href="./portal-icon.png">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body>
-  <main>
+  <main id="receive" hidden>
+    <button id="open-receiver" type="button">Open Portal</button>
+  </main>
+  <main id="setup" hidden>
     <img src="./portal-icon.png" width="64" height="64" alt="">
     <h1>Portal Edge</h1>
-    <section id="receive" hidden>
-      <p>Open Portal Edge to receive the files waiting on your Mac.</p>
-      <a id="open-receiver" class="button" href="portal-edge://receive">Open Portal Edge</a>
-      <small>If the link doesn’t open, launch Portal Edge from the Home Screen to receive your files.</small>
-      <a class="secondary" href="?">Notification settings</a>
-    </section>
-    <section id="setup" hidden>
-      <p>Get an alert when files are waiting on your Mac.</p>
-      <p id="install" hidden>In Safari, tap Share, then Add to Home Screen. Open Portal Edge from the new icon.</p>
-      <form id="subscribe" hidden>
-        <label for="key">Setup key from your Mac</label>
-        <input id="key" required spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="128">
-        <small>Portal Edge menu › iPhone Web Notifications › Copy Setup Key</small>
-        <button type="submit" disabled>Enable notifications</button>
-      </form>
-      <div id="subscription" hidden>
-        <label for="code">Setup code for your Mac</label>
-        <textarea id="code" readonly rows="3" spellcheck="false"></textarea>
-        <small>Paste this code in Portal Edge › iPhone Web Notifications › Connect with Setup Code.</small>
-        <button id="copy" type="button">Copy setup code</button>
-        <button id="disconnect" class="secondary" type="button">Disable notifications</button>
-      </div>
-      <p id="status" role="status"></p>
-    </section>
+    <p>Get an alert when files are waiting on your Mac.</p>
+    <p id="install" hidden>In Safari, tap Share, then Add to Home Screen. Open Portal Edge from the new icon.</p>
+    <form id="subscribe" hidden>
+      <label for="key">Setup key from your Mac</label>
+      <input id="key" required spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="128">
+      <small>Portal Edge menu › iPhone Web Notifications › Copy Setup Key</small>
+      <button type="submit" disabled>Enable notifications</button>
+    </form>
+    <div id="subscription" hidden>
+      <label for="code">Setup code for your Mac</label>
+      <textarea id="code" readonly rows="3" spellcheck="false"></textarea>
+      <small>Paste this code in Portal Edge › iPhone Web Notifications › Connect with Setup Code.</small>
+      <button id="copy" type="button">Copy setup code</button>
+      <button id="disconnect" class="secondary" type="button">Disable notifications</button>
+    </div>
+    <p id="status" role="status"></p>
   </main>
 </body>
 </html>

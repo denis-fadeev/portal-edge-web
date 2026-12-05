@@ -1,20 +1,21 @@
 const content = (id) => document.getElementById(id);
-const receiving = new URLSearchParams(location.search).has("receive");
+const receiving = document.documentElement.classList.contains("receive-page");
+const receiverURL = "portal-edge://receive";
 
 if (receiving) {
   content("receive").hidden = false;
-  if (navigator.standalone === true) openReceiver();
+  content("open-receiver").addEventListener("click", openReceiver);
+  if (navigator.standalone === true) {
+    if (document.visibilityState === "visible") openReceiver();
+    else document.addEventListener("visibilitychange", openReceiver, { once: true });
+  }
 } else {
   content("setup").hidden = false;
   initialize().catch((error) => status(error.message));
 }
 
 function openReceiver() {
-  if (document.visibilityState !== "visible") {
-    document.addEventListener("visibilitychange", openReceiver, { once: true });
-    return;
-  }
-  location.assign(content("open-receiver").href);
+  location.assign(receiverURL);
 }
 
 function status(message) {
