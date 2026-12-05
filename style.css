@@ -31,6 +31,10 @@ h1 {
 
 p { margin: 0 0 1.25rem; color: #aeaeb2; }
 
+.requesting-permission :is(.setup-description, #allow) { visibility: hidden; }
+
+.requesting-permission .app-icon { display: none; }
+
 #install {
   box-sizing: border-box;
   margin: 0;

@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./portal-icon.png">
   <link rel="icon" type="image/png" href="./portal-icon.png">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script type="module" src="./app.js?v=6"></script>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script type="module" src="./app.js?v=7"></script>
 </head>
 <body>
   <main id="receive" hidden>
@@ -22,13 +22,13 @@
   </main>
   <main id="setup" hidden>
     <img class="app-icon" src="./portal-icon.png" width="64" height="64" alt="">
-    <h1>Notifications</h1>
-    <p>Get an alert when files are waiting on your Mac.</p>
+    <h1 id="setup-title">Notifications</h1>
+    <p class="setup-description">Get an alert when files are waiting on your Mac.</p>
     <ol id="install" hidden>
       <li>Open the <strong>Portal</strong> web icon on your Home Screen.</li>
       <li>If you haven’t added it yet, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li>
     </ol>
-    <button id="allow" type="button" hidden>Allow Notifications</button>
+    <button id="allow" type="button" hidden>Continue</button>
     <div id="subscription" hidden>
       <button id="connect" type="button" hidden>Open Portal</button>
       <button id="disconnect" class="secondary" type="button">Turn Off Notifications</button>
