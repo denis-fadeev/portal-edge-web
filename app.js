@@ -3,9 +3,18 @@ const receiving = new URLSearchParams(location.search).has("receive");
 
 if (receiving) {
   content("receive").hidden = false;
+  if (navigator.standalone === true) openReceiver();
 } else {
   content("setup").hidden = false;
   initialize().catch((error) => status(error.message));
+}
+
+function openReceiver() {
+  if (document.visibilityState !== "visible") {
+    document.addEventListener("visibilitychange", openReceiver, { once: true });
+    return;
+  }
+  location.assign(content("open-receiver").href);
 }
 
 function status(message) {
